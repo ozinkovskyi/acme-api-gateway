@@ -38,3 +38,7 @@ The `openapi.yaml` in this repo is the source of truth. Two client SDKs auto-gen
 - [acme-sdk-python](https://github.com/ozinkovskyi/acme-sdk-python) — Python
 
 If you change `openapi.yaml`, both SDKs need to regenerate types and ship a new minor version. See [api-versioning.md](./api-versioning.md) for the breaking-change policy.
+
+## Health check
+
+All services expose `/health` returning `{"status":"ok"}` for k8s probes.
