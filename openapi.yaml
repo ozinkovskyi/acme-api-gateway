@@ -30,7 +30,7 @@ paths:
           schema:
             type: integer
             default: 50
-            maximum: 200
+            maximum: 500
       responses:
         '200':
           description: OK
