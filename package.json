@@ -1,6 +1,6 @@
 {
   "name": "acme-api-gateway",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Public REST API ingress for the Acme Workflow platform",
   "type": "module",
   "private": true,
