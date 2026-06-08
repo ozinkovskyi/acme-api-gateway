@@ -139,6 +139,49 @@ paths:
               schema:
                 $ref: '#/components/schemas/User'
 
+  /users/me/preferences:
+    get:
+      summary: Get the calling user's preferences
+      operationId: getMyPreferences
+      description: |
+        Returns the calling user's locale + notification preferences.
+        Defaults are returned when the user has never set preferences.
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
+    patch:
+      summary: Update the calling user's preferences
+      operationId: updateMyPreferences
+      description: |
+        Partial update — only fields present in the body are written.
+        Returns the full merged preferences document.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserPreferencesUpdate'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPreferences'
+        '400':
+          description: Invalid enum value (e.g. emailDigest or theme outside the allowed set)
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  error:
+                    type: string
+
 components:
   securitySchemes:
     bearerAuth:
@@ -257,3 +300,35 @@ components:
         createdAt:
           type: string
           format: date-time
+    UserPreferences:
+      type: object
+      required: [locale, timezone, emailDigest, theme]
+      properties:
+        locale:
+          type: string
+          description: BCP-47 locale tag (e.g. en-US, ru-RU)
+          example: en-US
+        timezone:
+          type: string
+          description: IANA timezone identifier
+          example: UTC
+        emailDigest:
+          type: string
+          enum: [off, daily, weekly]
+        theme:
+          type: string
+          enum: [light, dark, system]
+    UserPreferencesUpdate:
+      type: object
+      description: All fields optional — only present keys are written.
+      properties:
+        locale:
+          type: string
+        timezone:
+          type: string
+        emailDigest:
+          type: string
+          enum: [off, daily, weekly]
+        theme:
+          type: string
+          enum: [light, dark, system]
